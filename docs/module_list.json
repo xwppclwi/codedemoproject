@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mod-auth",
+    "name": "User Authentication",
+    "type": "backend",
+    "priority": "P0",
+    "description": "Register, login, JWT authentication",
+    "dependencies": []
+  },
+  {
+    "id": "mod-db",
+    "name": "Database Models",
+    "type": "backend",
+    "priority": "P0",
+    "description": "Database models and migrations",
+    "dependencies": []
+  },
+  {
+    "id": "mod-api",
+    "name": "Core API",
+    "type": "backend",
+    "priority": "P1",
+    "description": "Core business logic APIs",
+    "dependencies": [
+      "mod-db",
+      "mod-auth"
+    ]
+  },
+  {
+    "id": "mod-frontend",
+    "name": "Frontend UI",
+    "type": "frontend",
+    "priority": "P1",
+    "description": "React frontend application",
+    "dependencies": [
+      "mod-auth",
+      "mod-api"
+    ],
+    "test_scenarios": [
+      "User can login",
+      "User can view dashboard"
+    ]
+  }
+]
